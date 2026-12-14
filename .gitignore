@@ -1,0 +1,11 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# Local renders & scratch artifacts
+output/
+stores/
+scenes/qa-*.png
+*.tmp
+*.log

@@ -1,0 +1,71 @@
+{
+  "size": "2556x1179",
+  "out_dir": "output/ios-landscape-en",
+  "strip_out": "scenes/qa-strip-game.png",
+  "theme": {
+    "lang": "en",
+    "layout": "full-bleed",
+    "bg": "#0B1020",
+    "accent": "#FACC15",
+    "accent2": "#FF6B35",
+    "text": "#FFFFFF",
+    "scrim_top": 0.72,
+    "scrim_bottom": 0.48,
+    "header_align": "left",
+    "header_top": 6.5,
+    "header_pad_x": 0.055,
+    "eyebrow_style": "accent-dot",
+    "headline_font": "\"Outfit\", -apple-system, BlinkMacSystemFont, sans-serif",
+    "headline_weight": 800,
+    "headline_scale": 0.092,
+    "headline_line_height": 1.02,
+    "headline_tracking": "-0.02em",
+    "headline_stroke": "6px rgba(10, 12, 22, 0.88)",
+    "headline_wrap": "balance",
+    "em_color": "#FACC15",
+    "pill_bg": "#FACC15",
+    "pill_color": "#141210",
+    "font_links": [
+      "https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&display=swap"
+    ],
+    "platform": "ios"
+  },
+  "images": [
+    {
+      "screenshot": "raw/en/01-gameplay.png",
+      "out": "01-hero.png",
+      "eyebrow": "NO ADS · OFFLINE PLAY",
+      "headline": "DRIFT EVERY *RIVER*!",
+      "badges": [
+        { "type": "laurel", "title": "4.9 ★", "subtitle": "Players Love It", "x": 0.88, "y": 0.16, "color": "#FACC15", "scale": 0.92 }
+      ]
+    },
+    {
+      "screenshot": "raw/en/02-boss.png",
+      "out": "02-action.png",
+      "layout": "split-left",
+      "surface_style": "obsidian",
+      "bg": "#11162B",
+      "bg2": "#080B16",
+      "accent": "#FF6B35",
+      "rim_color": "#FF6B35",
+      "rim_opacity": 0.55,
+      "headline_stroke": "0px transparent",
+      "headline_scale": 0.088,
+      "headline": "CHAIN `5X` COMBOS\nIN REAL TIME",
+      "sub": "Crisp 60 FPS tactile controls tuned for thumb play.",
+      "frame": "frameless",
+      "device_max_w": 0.52,
+      "device_x": 0.72,
+      "device_tilt": -2.5
+    },
+    {
+      "screenshot": "raw/en/03-worlds.png",
+      "out": "03-worlds.png",
+      "headline": "12 HANDCRAFTED *WORLDS*",
+      "badges": [
+        { "type": "pill", "icon": "🏆", "text": "Game Center Leaderboards", "x": 0.21, "y": 0.87, "bg": "rgba(11,16,32,0.86)", "color": "#FFFFFF" }
+      ]
+    }
+  ]
+}

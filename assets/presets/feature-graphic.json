@@ -1,0 +1,47 @@
+{
+  "size": "1024x500",
+  "out_dir": "feature-graphics",
+  "theme": {
+    "lang": "en",
+    "layout": "split-left",
+    "split_header_w": "52%",
+    "surface_style": "obsidian",
+    "bg": "#111626",
+    "bg2": "#070911",
+    "accent": "#3B82F6",
+    "accent2": "#60A5FA",
+    "rim_color": "#3B82F6",
+    "rim_opacity": 0.55,
+    "text": "#FFFFFF",
+    "eyebrow_style": "kicker",
+    "eyebrow_color": "#60A5FA",
+    "headline_font": "\"Plus Jakarta Sans\", -apple-system, sans-serif",
+    "headline_weight": 800,
+    "headline_scale": 0.115,
+    "headline_line_height": 1.06,
+    "headline_tracking": "-0.025em",
+    "headline_wrap": "balance",
+    "sub_scale": 0.052,
+    "font_links": [
+      "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    ],
+    "platform": "android",
+    "frame": "black",
+    "cutout": true
+  },
+  "images": [
+    {
+      "screenshot": "raw/en/01-home.png",
+      "out": "feature-graphic-en.png",
+      "eyebrow": "ZERO ADS · OFFLINE READY",
+      "headline": "Clarity in *every* tap",
+      "em_color": "#60A5FA",
+      "sub": "Fast, private, and crafted for daily flow.",
+      "device_max_w": 0.25,
+      "device_x": 0.76,
+      "device_top": 0.11,
+      "device_tilt": -5.0,
+      "device_rotate_y": -10
+    }
+  ]
+}

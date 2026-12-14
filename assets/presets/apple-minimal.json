@@ -1,0 +1,69 @@
+{
+  "size": "1179x2556",
+  "out_dir": "output/ios-en",
+  "strip_out": "scenes/qa-strip-minimal.png",
+  "theme": {
+    "lang": "en",
+    "surface_style": "minimal",
+    "bg": "#F2F4F8",
+    "bg2": "#E5EAF2",
+    "accent": "#1D4ED8",
+    "accent2": "#2563EB",
+    "text": "#0F172A",
+    "grain_opacity": 0.015,
+    "header_align": "center",
+    "header_top": 5.4,
+    "header_pad_x": 0.08,
+    "eyebrow_style": "kicker",
+    "eyebrow_color": "#1D4ED8",
+    "headline_font": "\"Plus Jakarta Sans\", -apple-system, BlinkMacSystemFont, sans-serif",
+    "headline_weight": 700,
+    "headline_scale": 0.080,
+    "headline_line_height": 1.08,
+    "headline_tracking": "-0.028em",
+    "headline_wrap": "balance",
+    "muted_opacity": 0.52,
+    "muted_weight": 600,
+    "font_links": [
+      "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    ],
+    "platform": "ios",
+    "frame": "silver",
+    "cutout": true,
+    "device_max_w": 0.76
+  },
+  "images": [
+    {
+      "screenshot": "raw/en/01-today.png",
+      "out": "01-hero.png",
+      "eyebrow": "DESIGNED FOR FOCUS",
+      "headline": "Plan your day\n~in thirty seconds.~",
+      "device_top": 0.28,
+      "badges": [
+        { "type": "laurel", "title": "Editor's Choice", "subtitle": "App Store", "x": 0.50, "y": 0.22, "color": "#0F172A", "scale": 0.84 }
+      ]
+    },
+    {
+      "screenshot": "raw/en/02-calendar.png",
+      "out": "02-duo.png",
+      "eyebrow": "LIGHT & DARK MODE",
+      "headline": "Built for *every*\nworking hour.",
+      "em_color": "#1D4ED8",
+      "devices": [
+        { "screenshot": "raw/en/02-calendar.png", "frame": "silver", "max_w": 0.62, "x": 0.34, "top": 0.31, "tilt": -5.5, "z": 10 },
+        { "screenshot": "raw/en/03-dark.png", "frame": "black", "max_w": 0.62, "x": 0.68, "top": 0.35, "tilt": 5.5, "z": 12 }
+      ]
+    },
+    {
+      "screenshot": "raw/en/04-widgets.png",
+      "out": "03-widgets.png",
+      "eyebrow": "NATIVE WIDGETS",
+      "headline": "One glance\n~from Home Screen.~",
+      "device_top": 0.29,
+      "device_dim": 0.12,
+      "popouts": [
+        { "crop": [0.06, 0.22, 0.88, 0.20], "x": 0.50, "y": 0.56, "w": 0.84, "style": "minimal" }
+      ]
+    }
+  ]
+}

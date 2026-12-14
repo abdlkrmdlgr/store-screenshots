@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="{{LOCALE_LANG}}" dir="{{LOCALE_DIR}}" class="{{STAGE_CLASSES}}">
+<head>
+<meta charset="utf-8" />
+<title>App Store Visual Stage</title>
+{{WEBFONT_TAGS}}
+<style>{{EMBEDDED_FONTS_CSS}}</style>
+<style>
+  :root {
+    --interp-oklab: ;
+    --interp-oklch: ;
+    --stage-w: {{STAGE_W}}px;
+    --stage-h: {{STAGE_H}}px;
+    --stage-vh: calc({{STAGE_H}}px / 100);
+    --stage-unit: {{STAGE_UNIT}}px;
+    --scale-k: calc({{STAGE_UNIT}} / 1290);
+    --surface-1: {{SURFACE_1}};
+    --surface-2: {{SURFACE_2}};
+    --brand-1: {{BRAND_1}};
+    --brand-2: {{BRAND_2}};
+    --ink: {{INK}};
+    --hairline: {{HAIRLINE}};
+    --shadow-rgb: {{SHADOW_RGB}};
+    --rim-tint: {{RIM_TINT}};
+    --rim-alpha: {{RIM_ALPHA}};
+    --spot-x: 50%;
+    --spot-y: 62%;
+    --title-size: calc(var(--stage-unit) * {{TITLE_SCALE}});
+    --subtitle-size: calc(var(--stage-unit) * {{SUBTITLE_SCALE}});
+    --copy-top: calc(var(--stage-vh) * {{COPY_TOP}});
+    --copy-inset-x: calc(var(--stage-w) * {{COPY_PAD_X}});
+    --split-col-w: {{SPLIT_COL_W}};
+  }
+  @supports (background: linear-gradient(in oklab, white, black)) {
+    :root {
+      --interp-oklab: in oklab;
+      --interp-oklch: in oklch;
+    }
+  }
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: var(--stage-w);
+    height: var(--stage-h);
+    overflow: hidden;
+    background: var(--surface-1);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  #stage {
+    position: relative;
+    width: var(--stage-w);
+    height: var(--stage-h);
+    overflow: hidden;
+    isolation: isolate;
+    background: linear-gradient(180deg var(--interp-oklab), var(--surface-1), var(--surface-2));
+  }
+  .stage-layer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  /* Studio Lighting, Mesh & Editorial Surfaces */
+  .lighting-layer {
+    z-index: 1;
+    background:
+      radial-gradient(62% 38% at var(--spot-x) var(--spot-y), color-mix(in oklab, var(--brand-1) 40%, transparent), transparent 72%),
+      radial-gradient(46% 24% at 14% 6%, color-mix(in oklab, var(--brand-1) 22%, transparent), transparent 72%),
+      radial-gradient(42% 22% at 92% 94%, color-mix(in oklab, var(--brand-2) 18%, transparent), transparent 72%);
+  }
+  .mode-obsidian .lighting-layer {
+    background:
+      radial-gradient(75% 42% at 50% -6%, color-mix(in oklab, var(--brand-1) 26%, transparent), transparent 70%),
+      radial-gradient(58% 36% at var(--spot-x) var(--spot-y), color-mix(in oklab, var(--rim-tint) 30%, transparent), transparent 72%);
+  }
+  .mode-mesh .lighting-layer {
+    background: {{MESH_BG_CSS}};
+  }
+  .mode-minimal .lighting-layer {
+    background:
+      radial-gradient(88% 48% at 50% 0%, color-mix(in oklab, #ffffff 42%, transparent), transparent 72%),
+      radial-gradient(60% 34% at var(--spot-x) 74%, color-mix(in oklab, var(--brand-1) 12%, transparent), transparent 72%);
+  }
+  .mode-editorial .lighting-layer,
+  .mode-editorial .texture-pattern {
+    display: none;
+  }
+
+  /* Scale-Normalized Geometric Backdrop Patterns */
+  .texture-pattern {
+    z-index: 1;
+    mask-image: radial-gradient(76% 56% at 50% 62%, #000 28%, transparent 100%);
+  }
+  .pat-rings {
+    background: repeating-radial-gradient(circle at 50% 62%, transparent 0 calc(118px * var(--scale-k)), var(--hairline) calc(118px * var(--scale-k)) calc(120px * var(--scale-k)));
+  }
+  .pat-dots {
+    background: radial-gradient(circle, var(--hairline) calc(2.6px * var(--scale-k)), transparent calc(3.6px * var(--scale-k))) 0 0 / calc(64px * var(--scale-k)) calc(64px * var(--scale-k));
+  }
+  .pat-grid {
+    background:
+      linear-gradient(var(--hairline) calc(1.5px * var(--scale-k)), transparent 0) 0 0 / calc(96px * var(--scale-k)) calc(96px * var(--scale-k)),
+      linear-gradient(90deg, var(--hairline) calc(1.5px * var(--scale-k)), transparent 0) 0 0 / calc(96px * var(--scale-k)) calc(96px * var(--scale-k));
+  }
+  .pat-arcs {
+    background: repeating-radial-gradient(circle at 50% 112%, transparent 0 calc(158px * var(--scale-k)), var(--hairline) calc(158px * var(--scale-k)) calc(160px * var(--scale-k)));
+  }
+  .pat-diagonal {
+    background: repeating-linear-gradient(135deg, transparent 0 calc(78px * var(--scale-k)), var(--hairline) calc(78px * var(--scale-k)) calc(80px * var(--scale-k)));
+  }
+  .pat-crosshatch {
+    background:
+      repeating-linear-gradient(45deg, transparent 0 calc(68px * var(--scale-k)), var(--hairline) calc(68px * var(--scale-k)) calc(69.5px * var(--scale-k))),
+      repeating-linear-gradient(-45deg, transparent 0 calc(68px * var(--scale-k)), var(--hairline) calc(68px * var(--scale-k)) calc(69.5px * var(--scale-k)));
+  }
+
+  /* Optional Photographic Background Layer */
+  .backdrop-photo {
+    z-index: 2;
+    display: none;
+    background-image: {{PHOTO_URL_CSS}};
+    background-size: cover;
+    background-position: {{PHOTO_POS}};
+  }
+  .backdrop-photo::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--surface-1);
+    opacity: {{PHOTO_SCRIM}};
+  }
+  .backdrop-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg var(--interp-oklab), color-mix(in oklab, var(--surface-2) 82%, transparent) 0%, transparent 38%);
+  }
+  .with-photo .backdrop-photo {
+    display: block;
+  }
+
+  /* Edge-to-Edge Full-Bleed Gameplay / Hero Art Layer */
+  #bleed-stage {
+    z-index: 2;
+    display: none;
+  }
+  .view-full-bleed #bleed-stage {
+    display: block;
+  }
+  #bleed-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: {{BLEED_POS}};
+  }
+  #bleed-vignette {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg var(--interp-oklab),
+        color-mix(in oklab, var(--surface-1) calc({{VIGNETTE_TOP}} * 100%), transparent) 0%,
+        color-mix(in oklab, var(--surface-1) calc({{VIGNETTE_TOP}} * 45%), transparent) 22%,
+        transparent 44%),
+      linear-gradient(0deg var(--interp-oklab),
+        color-mix(in oklab, var(--surface-1) calc({{VIGNETTE_BOTTOM}} * 100%), transparent) 0%,
+        transparent 34%);
+  }
+
+  #custom-back { z-index: 3; }
+
+  /* Giant Editorial Bleed Backdrop Word */
+  #watermark-layer { z-index: 4; }
+  #watermark-word {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    margin: 0;
+    line-height: 0.90;
+    font-family: {{WATERMARK_FONT}};
+    font-weight: {{WATERMARK_WEIGHT}};
+    font-style: {{WATERMARK_STYLE}};
+    color: {{WATERMARK_COLOR}};
+    opacity: {{WATERMARK_OPACITY}};
+    letter-spacing: -0.02em;
+    user-select: none;
+  }
+  #watermark-word:empty { display: none; }
+
+  #stickers-back { z-index: 5; }
+
+  /* Fine Film Grain Layer (Above Background + Watermark + Behind-Stickers, Below UI) */
+  .film-grain {
+    z-index: 6;
+    opacity: {{GRAIN_ALPHA}};
+    mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='640'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    background-size: 640px 640px;
+  }
+  .tone-dark .film-grain { mix-blend-mode: overlay; }
+  .with-photo .lighting-layer,
+  .with-photo .texture-pattern,
+  .with-photo .film-grain,
+  .with-scene .lighting-layer,
+  .with-scene .texture-pattern,
+  .with-scene .film-grain,
+  .view-full-bleed .lighting-layer,
+  .view-full-bleed .texture-pattern {
+    display: none;
+  }
+
+  /* Copy Block & Editorial Multi-Style Typography */
+  #copy-block {
+    position: absolute;
+    z-index: 12;
+    inset-inline-start: 0;
+    top: var(--copy-top);
+    width: 100%;
+    text-align: center;
+    color: var(--ink);
+  }
+  .just-left #copy-block,
+  .just-start #copy-block {
+    text-align: start;
+    padding-inline: var(--copy-inset-x);
+  }
+  .just-right #copy-block,
+  .just-end #copy-block {
+    text-align: end;
+    padding-inline: var(--copy-inset-x);
+  }
+  .view-bottom #copy-block {
+    top: auto;
+    bottom: calc(var(--stage-vh) * {{COPY_BOTTOM}});
+  }
+  .view-split-left #copy-block {
+    top: 50%;
+    transform: translateY(-50%);
+    inset-inline-start: 0;
+    width: var(--split-col-w);
+    text-align: start;
+    padding-inline-start: calc(var(--stage-w) * 0.062);
+    padding-inline-end: calc(var(--stage-w) * 0.025);
+  }
+  .view-split-right #copy-block {
+    top: 50%;
+    transform: translateY(-50%);
+    inset-inline-start: auto;
+    inset-inline-end: 0;
+    width: var(--split-col-w);
+    text-align: start;
+    padding-inline-start: calc(var(--stage-w) * 0.025);
+    padding-inline-end: calc(var(--stage-w) * 0.062);
+  }
+
+  #kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    margin-bottom: calc(var(--stage-unit) * 0.022);
+    font: 700 calc(var(--stage-unit) * 0.025)/1.1 {{TITLE_FONT}};
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+  }
+  #kicker.kicker-pill {
+    padding: 0.46em 1.05em;
+    border-radius: 99em;
+    border: calc(1.5px * var(--scale-k)) solid var(--hairline);
+    background: color-mix(in oklab, var(--ink) 9%, transparent);
+  }
+  #kicker.kicker-kicker {
+    padding: 0;
+    color: {{KICKER_COLOR}};
+    opacity: 0.92;
+  }
+  #kicker.kicker-accent-dot {
+    padding: 0.42em 0.95em;
+    border-radius: 99em;
+    background: color-mix(in oklab, var(--brand-1) 16%, transparent);
+    border: calc(1.5px * var(--scale-k)) solid color-mix(in oklab, var(--brand-1) 36%, transparent);
+    color: var(--ink);
+  }
+  #kicker.kicker-accent-dot::before {
+    content: "";
+    width: 0.48em;
+    height: 0.48em;
+    border-radius: 99em;
+    background: var(--brand-1);
+    flex-shrink: 0;
+  }
+  #kicker:empty { display: none; }
+
+  #title-wrap {
+    width: 90%;
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .just-left #title-wrap,
+  .just-start #title-wrap,
+  .view-split-left #title-wrap,
+  .view-split-right #title-wrap {
+    width: 100%;
+    margin: 0;
+    justify-content: flex-start;
+    align-items: flex-start;
+  }
+  .just-right #title-wrap,
+  .just-end #title-wrap {
+    width: 100%;
+    margin: 0;
+    justify-content: flex-end;
+    align-items: flex-end;
+  }
+
+  #title {
+    margin: 0;
+    max-width: 100%;
+    white-space: {{TITLE_WS}};
+    text-wrap: {{TITLE_WRAP}};
+    font-family: {{TITLE_FONT}};
+    font-weight: {{TITLE_WEIGHT}};
+    font-size: var(--title-size);
+    line-height: {{TITLE_LH}};
+    letter-spacing: {{TITLE_TRACKING}};
+    text-shadow: {{TITLE_SHADOW}};
+    font-optical-sizing: auto;
+    -webkit-text-stroke: {{TITLE_STROKE}};
+    paint-order: stroke fill;
+  }
+  .writing-cjk #title,
+  .writing-rtl #title {
+    letter-spacing: 0;
+  }
+  #title em {
+    color: {{ACCENT_EM_COLOR}};
+    font-family: {{ACCENT_EM_FONT}};
+    font-weight: {{ACCENT_EM_WEIGHT}};
+    font-style: {{ACCENT_EM_STYLE}};
+    font-size: calc(1em * {{ACCENT_EM_SCALE}});
+    line-height: {{ACCENT_EM_LH}};
+    letter-spacing: {{ACCENT_EM_TRACKING}};
+    display: {{ACCENT_EM_DISPLAY}};
+  }
+  .writing-cjk #title em,
+  .writing-rtl #title em {
+    font-style: normal;
+    letter-spacing: 0;
+  }
+  #title strong.metric-hero {
+    display: block;
+    color: {{METRIC_COLOR}};
+    font-family: {{METRIC_FONT}};
+    font-weight: {{METRIC_WEIGHT}};
+    font-style: normal;
+    font-size: calc(var(--stage-unit) * {{METRIC_SCALE}});
+    line-height: 0.94;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    margin-top: calc(var(--stage-unit) * 0.008);
+  }
+  #title span.copy-muted {
+    color: {{MUTED_INK}};
+    opacity: {{MUTED_ALPHA}};
+    font-weight: {{MUTED_WEIGHT}};
+  }
+  #title span.copy-chip {
+    display: inline-block;
+    padding: 0.06em 0.30em 0.10em;
+    border-radius: 0.24em;
+    background: {{CHIP_BG}};
+    color: {{CHIP_INK}};
+    line-height: 1.02;
+    margin-inline: 0.04em;
+    vertical-align: baseline;
+  }
+
+  #subtitle {
+    width: 82%;
+    margin: calc(var(--stage-unit) * 0.022) auto 0;
+    overflow: hidden;
+    font: 500 var(--subtitle-size)/1.34 {{TITLE_FONT}};
+    opacity: 0.86;
+    text-wrap: balance;
+  }
+  .just-left #subtitle,
+  .just-start #subtitle,
+  .view-split-left #subtitle,
+  .view-split-right #subtitle {
+    width: 94%;
+    margin-inline: 0;
+    text-wrap: pretty;
+  }
+  #subtitle:empty { display: none; }
+
+  /* Hardware Stage: Apple Squircle, Studio Lighting, Multi-Device & 3D Tilt */
+  #hardware-stage { z-index: 10; overflow: visible; }
+  .hw-mount {
+    position: absolute;
+    visibility: hidden;
+    perspective: 2400px;
+    overflow: visible;
+  }
+  .hw-backlight {
+    position: absolute;
+    inset: -14%;
+    border-radius: 26%;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 42%, color-mix(in oklab, var(--rim-tint) 65%, transparent), transparent 68%);
+    filter: blur(calc(52px * var(--scale-k)));
+    opacity: var(--rim-alpha);
+    z-index: 0;
+  }
+  .hw-drop {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    filter:
+      drop-shadow(0 calc(46px * var(--scale-k)) calc(56px * var(--scale-k)) color-mix(in oklab, var(--shadow-rgb) 38%, transparent))
+      drop-shadow(0 calc(14px * var(--scale-k)) calc(18px * var(--scale-k)) color-mix(in oklab, var(--shadow-rgb) 24%, transparent));
+  }
+  .tone-dark .hw-drop {
+    filter:
+      drop-shadow(0 calc(40px * var(--scale-k)) calc(62px * var(--scale-k)) rgba(0, 0, 0, 0.72))
+      drop-shadow(0 calc(10px * var(--scale-k)) calc(20px * var(--scale-k)) rgba(0, 0, 0, 0.55));
+  }
+
+  .hw-chassis {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    --hw-rim: calc(var(--s-short) * 0.008);
+    --hw-bezel: calc(var(--s-short) * 0.019);
+    --hw-rad: calc(var(--s-short) * 0.132);
+    padding: var(--hw-rim);
+    border-radius: calc(var(--hw-rad) + var(--hw-bezel) + var(--hw-rim));
+    transform-origin: center center;
+    background: var(--finish-grad);
+    box-shadow:
+      inset 0 calc(1.5px * var(--scale-k)) 0 rgba(255, 255, 255, 0.34),
+      inset 0 0 0 calc(1.2px * var(--scale-k)) rgba(255, 255, 255, 0.18),
+      inset 0 calc(-1.5px * var(--scale-k)) 0 rgba(0, 0, 0, 0.35);
+  }
+  .hw-chassis.hw-android { --hw-rad: calc(var(--s-short) * 0.092); --hw-bezel: calc(var(--s-short) * 0.018); }
+  .hw-chassis.hw-android.style-ultra { --hw-rad: calc(var(--s-short) * 0.028); --hw-bezel: calc(var(--s-short) * 0.016); }
+  .hw-chassis.hw-tablet  { --hw-rad: calc(var(--s-short) * 0.044); --hw-bezel: calc(var(--s-short) * 0.040); --hw-rim: calc(var(--s-short) * 0.006); }
+  .hw-chassis.hw-frameless {
+    --hw-rim: 0px;
+    --hw-bezel: 0px;
+    --hw-rad: calc(var(--s-short) * 0.075);
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .hw-chassis.finish-black           { --finish-grad: linear-gradient(145deg, #4b4c54, #17171b 26%, #313239 52%, #0e0e11 78%, #3f4048); }
+  .hw-chassis.finish-titanium        { --finish-grad: linear-gradient(145deg, #eae4d9, #8d887e 26%, #d5cec1 52%, #6f6b63 78%, #ded8cc); }
+  .hw-chassis.finish-desert-titanium { --finish-grad: linear-gradient(145deg, #ebd6c0, #9c8269 26%, #d8bfa5 52%, #7d644e 78%, #e2cbb4); }
+  .hw-chassis.finish-silver          { --finish-grad: linear-gradient(145deg, #fcfdfe, #a8acb3 26%, #eef0f3 52%, #90949b 78%, #f4f5f7); }
+  .hw-chassis.finish-midnight        { --finish-grad: linear-gradient(145deg, #3c4658, #141923 26%, #283244 52%, #0d1118 78%, #344052); }
+
+  .hw-bezel {
+    padding: var(--hw-bezel);
+    background: #060608;
+    border-radius: calc(var(--hw-rad) + var(--hw-bezel));
+    box-shadow: inset 0 0 0 calc(1px * var(--scale-k)) rgba(255, 255, 255, 0.07);
+  }
+  .hw-chassis.hw-frameless .hw-bezel {
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .hw-viewport {
+    position: relative;
+    width: var(--s-w);
+    height: var(--s-h);
+    overflow: hidden;
+    border-radius: var(--hw-rad);
+    background: #000;
+    box-shadow: 0 0 0 calc(1px * var(--scale-k)) rgba(255, 255, 255, 0.09);
+  }
+  .hw-chassis.hw-frameless .hw-viewport {
+    box-shadow: 0 0 0 calc(1.5px * var(--scale-k)) rgba(255, 255, 255, 0.22);
+  }
+  .hw-screen-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .hw-dimmer {
+    position: absolute;
+    inset: 0;
+    background: #000;
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  /* Dynamic Island & Realistic Punch-Hole Optics */
+  .hw-island {
+    position: absolute;
+    background: #040406;
+    left: 50%;
+    transform: translateX(-50%);
+    top: calc(var(--s-short) * 0.028);
+    width: calc(var(--s-short) * 0.295);
+    height: calc(var(--s-short) * 0.082);
+    border-radius: 99em;
+    box-shadow: inset 0 0 0 calc(0.8px * var(--scale-k)) rgba(255, 255, 255, 0.07);
+  }
+  .hw-island::after {
+    content: "";
+    position: absolute;
+    right: 16%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: calc(var(--s-short) * 0.030);
+    height: calc(var(--s-short) * 0.030);
+    border-radius: 99em;
+    background: radial-gradient(circle at 38% 36%, rgba(88, 128, 210, 0.55) 0%, #0d1324 45%, #020305 100%);
+    box-shadow: inset 0 0 0 calc(0.8px * var(--scale-k)) rgba(255, 255, 255, 0.08);
+  }
+  .hw-chassis.hw-android .hw-island {
+    top: calc(var(--s-short) * 0.026);
+    width: calc(var(--s-short) * 0.036);
+    height: calc(var(--s-short) * 0.036);
+  }
+  .hw-chassis.hw-android .hw-island::after {
+    right: 50%;
+    transform: translate(50%, -50%);
+    width: 62%;
+    height: 62%;
+  }
+  .hw-chassis.hw-landscape .hw-island {
+    left: calc(var(--s-short) * 0.028);
+    top: 50%;
+    transform: translateY(-50%);
+    width: calc(var(--s-short) * 0.082);
+    height: calc(var(--s-short) * 0.295);
+  }
+  .hw-chassis.hw-landscape .hw-island::after {
+    right: auto;
+    left: 50%;
+    top: 16%;
+    transform: translateX(-50%);
+  }
+  .hw-chassis.hw-landscape.hw-android .hw-island {
+    left: calc(var(--s-short) * 0.026);
+    width: calc(var(--s-short) * 0.036);
+    height: calc(var(--s-short) * 0.036);
+  }
+  .hw-chassis.hw-tablet .hw-island,
+  .hw-chassis.hw-no-island .hw-island,
+  .hw-chassis.hw-frameless .hw-island { display: none; }
+
+  /* Metallic Hardware Side Keys */
+  .hw-key {
+    position: absolute;
+    width: calc(var(--s-short) * 0.010);
+    background: var(--finish-grad);
+    border-radius: calc(3px * var(--scale-k));
+    box-shadow: inset 0 0 0 calc(0.6px * var(--scale-k)) rgba(255, 255, 255, 0.25);
+  }
+  .hw-key.side-l { left: calc(var(--s-short) * -0.0065); }
+  .hw-key.side-r { right: calc(var(--s-short) * -0.0065); }
+  .hw-key.k-action { top: 15.5%; height: 3.2%; }
+  .hw-key.k-vol-up { top: 21.5%; height: 6.2%; }
+  .hw-key.k-vol-dn { top: 29.2%; height: 6.2%; }
+  .hw-key.k-power  { top: 24%; height: 9.6%; }
+  .hw-key.k-and-vol { display: none; top: 28%; height: 9%; }
+  .hw-chassis.hw-android .hw-key.side-l { display: none; }
+  .hw-chassis.hw-android .hw-key.k-power { top: 20%; height: 5%; }
+  .hw-chassis.hw-android .hw-key.k-and-vol { display: block; }
+  .hw-chassis.hw-tablet .hw-key,
+  .hw-chassis.hw-landscape .hw-key,
+  .hw-chassis.hw-frameless .hw-key { display: none; }
+
+  /* Apple continuous superellipse corners: scale radius to compensate for superellipse curvature
+     (applying raw squircle on circular 0.132 shrinks visual roundness to ~0.087, boxier than Android). */
+  @supports (corner-shape: superellipse(1.5)) {
+    .hw-chassis.hw-ios:not(.hw-frameless) {
+      --hw-rad: calc(var(--s-short) * 0.180);
+    }
+    .hw-chassis.hw-tablet:not(.hw-frameless) {
+      --hw-rad: calc(var(--s-short) * 0.058);
+    }
+    .hw-chassis.hw-ios:not(.hw-frameless),
+    .hw-chassis.hw-ios:not(.hw-frameless) .hw-bezel,
+    .hw-chassis.hw-ios:not(.hw-frameless) .hw-viewport,
+    .hw-chassis.hw-tablet:not(.hw-frameless),
+    .hw-chassis.hw-tablet:not(.hw-frameless) .hw-bezel,
+    .hw-chassis.hw-tablet:not(.hw-frameless) .hw-viewport {
+      corner-shape: superellipse(1.5);
+    }
+    .callout-crop:not(.crop-loupe) {
+      corner-shape: superellipse(1.35);
+    }
+  }
+
+  /* Foreground Depth: 3D UI Pop-Outs, Badges, Stickers & Curved Annotations */
+  #overlay-items { z-index: 20; overflow: visible; }
+  #vector-callouts { z-index: 22; }
+  #custom-front { z-index: 25; }
+
+  .callout-crop {
+    position: absolute;
+    overflow: hidden;
+    transform-origin: center center;
+  }
+  .callout-crop.crop-editorial {
+    box-shadow:
+      0 calc(30px * var(--scale-k)) calc(68px * var(--scale-k)) color-mix(in oklab, var(--shadow-rgb) 34%, transparent),
+      0 calc(10px * var(--scale-k)) calc(24px * var(--scale-k)) color-mix(in oklab, var(--shadow-rgb) 20%, transparent),
+      0 calc(2px * var(--scale-k)) calc(6px * var(--scale-k)) rgba(0, 0, 0, 0.12);
+  }
+  .callout-crop.crop-glass {
+    box-shadow:
+      0 calc(28px * var(--scale-k)) calc(66px * var(--scale-k)) rgba(0, 0, 0, 0.62),
+      0 calc(8px * var(--scale-k)) calc(20px * var(--scale-k)) rgba(0, 0, 0, 0.42),
+      0 0 calc(28px * var(--scale-k)) color-mix(in oklab, var(--brand-1) 18%, transparent),
+      inset 0 calc(1px * var(--scale-k)) 0 rgba(255, 255, 255, 0.28);
+  }
+  .callout-crop.crop-minimal {
+    box-shadow:
+      0 calc(24px * var(--scale-k)) calc(52px * var(--scale-k)) color-mix(in oklab, var(--shadow-rgb) 24%, transparent),
+      0 calc(4px * var(--scale-k)) calc(12px * var(--scale-k)) rgba(0, 0, 0, 0.08);
+  }
+  .callout-crop.crop-loupe {
+    border-radius: 9999px !important;
+    box-shadow:
+      0 calc(28px * var(--scale-k)) calc(64px * var(--scale-k)) rgba(0, 0, 0, 0.44),
+      0 calc(6px * var(--scale-k)) calc(18px * var(--scale-k)) rgba(0, 0, 0, 0.24);
+  }
+  .callout-crop img {
+    position: absolute;
+    display: block;
+    max-width: none;
+  }
+
+  .decal-node {
+    position: absolute;
+    transform-origin: center center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .decal-node img, .decal-node svg { display: block; width: 100%; height: auto; }
+  .decal-node.decal-shadow {
+    filter:
+      drop-shadow(0 calc(16px * var(--scale-k)) calc(26px * var(--scale-k)) color-mix(in oklab, var(--shadow-rgb) 28%, transparent))
+      drop-shadow(0 calc(4px * var(--scale-k)) calc(10px * var(--scale-k)) rgba(0, 0, 0, 0.14));
+  }
+  .decal-round-badge {
+    border-radius: 9999px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow:
+      0 calc(22px * var(--scale-k)) calc(46px * var(--scale-k)) color-mix(in oklab, var(--shadow-rgb) 26%, transparent),
+      0 calc(6px * var(--scale-k)) calc(16px * var(--scale-k)) rgba(0, 0, 0, 0.12);
+  }
+
+  .proof-badge {
+    position: absolute;
+    transform-origin: center center;
+    font-family: {{TITLE_FONT}};
+    user-select: none;
+  }
+  .proof-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(11px * var(--scale-k));
+    padding: calc(18px * var(--scale-k)) calc(32px * var(--scale-k));
+    border-radius: 9999px;
+    font-weight: 700;
+    font-size: calc(34px * var(--scale-k));
+    line-height: 1.1;
+    white-space: nowrap;
+    box-shadow:
+      0 calc(18px * var(--scale-k)) calc(40px * var(--scale-k)) color-mix(in oklab, var(--shadow-rgb) 26%, transparent),
+      0 calc(4px * var(--scale-k)) calc(10px * var(--scale-k)) rgba(0, 0, 0, 0.12);
+  }
+  .proof-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(14px * var(--scale-k));
+    padding: calc(18px * var(--scale-k)) calc(32px * var(--scale-k));
+    border-radius: 9999px;
+    white-space: nowrap;
+    box-shadow: 0 calc(18px * var(--scale-k)) calc(40px * var(--scale-k)) color-mix(in oklab, var(--shadow-rgb) 28%, transparent);
+  }
+  .proof-rating .rating-stars { display: inline-flex; gap: calc(4px * var(--scale-k)); color: #FFB800; }
+  .proof-rating .rating-val   { font-weight: 800; font-size: calc(38px * var(--scale-k)); font-variant-numeric: tabular-nums; line-height: 1; }
+  .proof-rating .rating-sub   { font-weight: 600; font-size: calc(28px * var(--scale-k)); opacity: 0.78; line-height: 1; }
+  .proof-laurel { display: inline-flex; align-items: center; gap: calc(14px * var(--scale-k)); text-align: center; white-space: nowrap; }
+  .proof-laurel .laurel-col   { display: flex; flex-direction: column; align-items: center; gap: calc(5px * var(--scale-k)); }
+  .proof-laurel .laurel-head  { font-weight: 800; font-size: calc(44px * var(--scale-k)); line-height: 1.04; letter-spacing: -0.02em; }
+  .proof-laurel .laurel-sub   { font-weight: 700; font-size: calc(25px * var(--scale-k)); opacity: 0.82; letter-spacing: 0.08em; text-transform: uppercase; }
+  .proof-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: calc(18px * var(--scale-k)) calc(28px * var(--scale-k));
+    border-radius: calc(26px * var(--scale-k));
+    white-space: nowrap;
+    box-shadow: 0 calc(20px * var(--scale-k)) calc(44px * var(--scale-k)) color-mix(in oklab, var(--shadow-rgb) 30%, transparent);
+  }
+  .proof-stat .stat-num { font-weight: 800; font-size: calc(44px * var(--scale-k)); line-height: 1.0; font-variant-numeric: tabular-nums; }
+  .proof-stat .stat-cap { font-weight: 600; font-size: calc(22px * var(--scale-k)); opacity: 0.80; margin-top: calc(4px * var(--scale-k)); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="stage-layer lighting-layer"></div>
+  <div class="stage-layer texture-pattern pat-{{PATTERN_NAME}}"></div>
+  <div class="stage-layer backdrop-photo"></div>
+  <div class="stage-layer" id="bleed-stage">
+    <img id="bleed-image" src="{{BLEED_SRC}}" alt="" />
+    <div id="bleed-vignette"></div>
+  </div>
+  <div class="stage-layer" id="custom-back">{{CUSTOM_BACK_HTML}}</div>
+  <div class="stage-layer" id="watermark-layer"><div id="watermark-word">{{WATERMARK_TEXT}}</div></div>
+  <div class="stage-layer" id="stickers-back"></div>
+  <div class="stage-layer film-grain"></div>
+
+  <div id="copy-block">
+    <div id="kicker" class="kicker-{{KICKER_VARIANT}}">{{KICKER_TEXT}}</div>
+    <div id="title-wrap"><h1 id="title">{{TITLE_MARKUP}}</h1></div>
+    <div id="subtitle">{{SUBTITLE_TEXT}}</div>
+  </div>
+
+  <div class="stage-layer" id="hardware-stage"></div>
+  <div class="stage-layer" id="overlay-items"></div>
+  <div class="stage-layer" id="vector-callouts"></div>
+  <div class="stage-layer" id="custom-front">{{CUSTOM_FRONT_HTML}}</div>
+</div>
+
+<script>
+window.__STAGE_CONFIG__ = {{STAGE_PAYLOAD_JSON}};
+window.__STAGE_READY__ = (async () => {
+  const cfg = window.__STAGE_CONFIG__;
+  const { width: W, height: H, unit: UNIT, layout: LAYOUT, dir: DIR, isDark: IS_DARK } = cfg;
+  const K = UNIT / 1290;
+
+  const byId = id => document.getElementById(id);
+  const titleEl = byId('title');
+  const titleWrap = byId('title-wrap');
+  const hwStage = byId('hardware-stage');
+  const backDecals = byId('stickers-back');
+  const overlayLayer = byId('overlay-items');
+
+  const decodeImg = url => new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error('Image failed to decode: ' + url));
+    img.src = url;
+  });
+
+  const boundsOf = el => {
+    if (!el) return null;
+    const r = el.getBoundingClientRect();
+    return {
+      left: Math.round(r.left), top: Math.round(r.top),
+      right: Math.round(r.right), bottom: Math.round(r.bottom),
+      width: Math.round(r.width), height: Math.round(r.height),
+    };
+  };
+
+  const preloadTasks = [document.fonts.ready];
+  const bleedImg = byId('bleed-image');
+  if (LAYOUT === 'full-bleed' && bleedImg && bleedImg.getAttribute('src')) {
+    preloadTasks.push(
+      bleedImg.complete && bleedImg.naturalWidth
+        ? Promise.resolve()
+        : new Promise(done => { bleedImg.onload = bleedImg.onerror = done; })
+    );
+  }
+  await Promise.all(preloadTasks);
+
+  // Check webfont loading strictly for families referenced on rendered text nodes
+  const usedFamilies = new Set();
+  const visibleTextNodes = [
+    titleEl,
+    ...titleEl.querySelectorAll('em, strong, span'),
+    byId('kicker'),
+    byId('subtitle'),
+    byId('watermark-word'),
+  ];
+  for (const node of visibleTextNodes) {
+    if (!node || !node.textContent.trim()) continue;
+    const primary = (getComputedStyle(node).fontFamily || '').split(',')[0].replace(/^["'\s]+|["'\s]+$/g, '').toLowerCase();
+    if (primary) usedFamilies.add(primary);
+  }
+  const loadedFonts = new Set();
+  for (const face of document.fonts) {
+    if (face.status === 'loaded') loadedFonts.add(face.family.replace(/^["']|["']$/g, '').toLowerCase());
+  }
+  const missingFonts = (cfg.requestedFonts || []).filter(
+    fam => usedFamilies.has(fam.toLowerCase()) && !loadedFonts.has(fam.toLowerCase())
+  );
+
+  // Fit title without breaking multi-line editorial rhythm
+  const initialTitlePx = parseFloat(getComputedStyle(titleEl).fontSize);
+  let titlePx = initialTitlePx;
+  const maxCopyH = (LAYOUT === 'split-left' || LAYOUT === 'split-right')
+    ? H * 0.78
+    : cfg.headlineMaxLines > 0
+      ? Math.max(initialTitlePx * (cfg.headlineLineHeight + 0.14) * cfg.headlineMaxLines * Math.max(1, cfg.emScale * 0.78), H * 0.28)
+      : H * 0.36;
+
+  while (titlePx > 24) {
+    const wide = titleEl.scrollWidth > titleWrap.clientWidth + 2;
+    const tall = titleEl.getBoundingClientRect().height > maxCopyH;
+    if (!wide && !tall) break;
+    titlePx -= 1;
+    titleEl.style.fontSize = `${titlePx}px`;
+  }
+
+  const copyRect = boundsOf(byId('copy-block'));
+  const copyBottom = copyRect.bottom;
+  const copyTop = copyRect.top;
+
+  // Render hardware mockups (single or multi-device array)
+  const placedDevices = [];
+  let leadDeviceTop = null;
+
+  for (let i = 0; i < (cfg.devices || []).length; i++) {
+    const spec = cfg.devices[i];
+    if (!spec.src) continue;
+    const img = await decodeImg(spec.src);
+    if (!img.naturalWidth) throw new Error('Empty screenshot: ' + spec.src);
+
+    const ratio = img.naturalWidth / img.naturalHeight;
+    const landscapeShot = ratio > 1.05;
+    const plat = String(spec.platform || 'ios').toLowerCase();
+    const minOverMax = Math.min(ratio, 1 / ratio);
+    const tabletMode = plat === 'ipad' || plat === 'tablet' || (plat !== 'ios' && plat !== 'android' && minOverMax > 0.62);
+    const androidMode = plat === 'android' && !tabletMode;
+    const framelessMode = spec.frame === 'frameless' || spec.frameless === true;
+
+    const mount = document.createElement('div');
+    mount.className = 'hw-mount';
+    mount.style.zIndex = String(spec.z ?? (10 + i));
+
+    const backlight = document.createElement('div');
+    backlight.className = 'hw-backlight';
+    if (spec.rim_color) backlight.style.setProperty('--rim-tint', spec.rim_color);
+    if (spec.rim_opacity != null) backlight.style.setProperty('--rim-alpha', String(spec.rim_opacity));
+
+    const dropWrap = document.createElement('div');
+    dropWrap.className = 'hw-drop';
+
+    const chassis = document.createElement('div');
+    const cls = ['hw-chassis', tabletMode ? 'hw-tablet' : (androidMode ? 'hw-android' : 'hw-ios')];
+    if (landscapeShot && !tabletMode) cls.push('hw-landscape');
+    if (framelessMode) cls.push('hw-frameless');
+    else cls.push('finish-' + (spec.frame || 'black'));
+    if (spec.frame_style) cls.push('style-' + spec.frame_style);
+    if (spec.cutout === false) cls.push('hw-no-island');
+    chassis.className = cls.join(' ');
+
+    chassis.innerHTML =
+      '<span class="hw-key side-l k-action"></span><span class="hw-key side-l k-vol-up"></span><span class="hw-key side-l k-vol-dn"></span>' +
+      '<span class="hw-key side-r k-power"></span><span class="hw-key side-r k-and-vol"></span>' +
+      '<div class="hw-bezel"><div class="hw-viewport"><img class="hw-screen-img" alt="" /><div class="hw-dimmer"></div><div class="hw-island"></div></div></div>';
+
+    chassis.querySelector('.hw-screen-img').src = spec.src;
+    if (spec.dim > 0) chassis.querySelector('.hw-dimmer').style.opacity = String(spec.dim);
+
+    dropWrap.appendChild(chassis);
+    if (spec.rim_light !== false && (IS_DARK || spec.rim_light === true)) mount.appendChild(backlight);
+    mount.appendChild(dropWrap);
+    hwStage.appendChild(mount);
+
+    const rimRatio = framelessMode ? 0 : (tabletMode ? 0.006 : 0.008);
+    const bezelRatio = framelessMode ? 0 : (tabletMode ? 0.040 : (androidMode ? 0.018 : 0.019));
+    const borderSpan = 2 * (bezelRatio + rimRatio);
+
+    const fallbackMaxW = (LAYOUT === 'split-left' || LAYOUT === 'split-right')
+      ? (landscapeShot ? 0.50 : 0.34)
+      : (landscapeShot ? 0.86 : 0.78);
+    let screenW = W * (spec.max_w ?? fallbackMaxW);
+
+    const hasExplicitTop = spec.top !== null && spec.top !== undefined;
+    const allowBleed = Boolean(spec.bleed);
+    const padY = H * 0.028;
+    const footPad = H * 0.032;
+
+    if (!allowBleed && !hasExplicitTop) {
+      const availH = (LAYOUT === 'split-left' || LAYOUT === 'split-right')
+        ? H * 0.86
+        : LAYOUT === 'bottom'
+          ? (copyTop - padY - H * 0.04)
+          : (H - copyBottom - padY - footPad);
+      const short0 = Math.min(screenW, screenW / ratio);
+      const estH = screenW / ratio + short0 * borderSpan;
+      if (availH > 100 && estH > availH) screenW *= availH / estH;
+    }
+
+    const finalW = Math.floor(screenW);
+    const finalH = Math.round(finalW / ratio);
+    const shortSide = Math.min(finalW, finalH);
+
+    chassis.style.setProperty('--s-w', `${finalW}px`);
+    chassis.style.setProperty('--s-h', `${finalH}px`);
+    chassis.style.setProperty('--s-short', `${shortSide}px`);
+
+    const outerW = chassis.offsetWidth;
+    const outerH = chassis.offsetHeight;
+    mount.style.width = `${outerW}px`;
+    mount.style.height = `${outerH}px`;
+
+    let fallbackX = 0.5;
+    if (LAYOUT === 'split-left') fallbackX = DIR === 'rtl' ? 0.28 : 0.72;
+    else if (LAYOUT === 'split-right') fallbackX = DIR === 'rtl' ? 0.72 : 0.28;
+    const posX = spec.x ?? fallbackX;
+
+    const leftPx = Math.round(W * posX - outerW / 2);
+    let topPx;
+    if (hasExplicitTop) topPx = Math.round(H * spec.top);
+    else if (LAYOUT === 'split-left' || LAYOUT === 'split-right') topPx = Math.round((H - outerH) / 2);
+    else if (LAYOUT === 'bottom') topPx = Math.round(H * 0.045 + Math.max(0, (copyTop - padY - H * 0.045 - outerH) / 2));
+    else if (allowBleed) topPx = Math.round(copyBottom + H * 0.034);
+    else topPx = Math.round(copyBottom + padY + (H - copyBottom - padY - footPad - outerH) / 2);
+
+    mount.style.left = `${leftPx}px`;
+    mount.style.top = `${topPx}px`;
+
+    const tf = [];
+    if (spec.rotate_y) tf.push(`rotateY(${spec.rotate_y}deg)`);
+    if (spec.rotate_x) tf.push(`rotateX(${spec.rotate_x}deg)`);
+    if (spec.tilt) tf.push(`rotateZ(${spec.tilt}deg)`);
+    if (tf.length) chassis.style.transform = tf.join(' ');
+    mount.style.visibility = 'visible';
+
+    const chassisRect = boundsOf(chassis);
+    const viewRect = boundsOf(chassis.querySelector('.hw-viewport'));
+    const clippedBottom = Math.max(0, viewRect.bottom - H);
+
+    if (i === 0) {
+      leadDeviceTop = chassisRect.top;
+      document.documentElement.style.setProperty('--spot-x', `${Math.round(posX * 100)}%`);
+      document.documentElement.style.setProperty('--spot-y', `${Math.round(Math.min(92, ((topPx + outerH * 0.42) / H) * 100))}%`);
+    }
+
+    placedDevices.push({
+      chassisRect,
+      viewRect,
+      scale: +(finalW / img.naturalWidth).toFixed(3),
+      bleedPct: viewRect.height > 0 ? +(clippedBottom / viewRect.height).toFixed(3) : 0,
+      isTablet: tabletMode,
+      isLandscapeShot: landscapeShot,
+      tilt: Number(spec.tilt || 0),
+      x: posX,
+      src: spec.src,
+    });
+  }
+
+  // Fit & anchor giant editorial backdrop word
+  const wmEl = byId('watermark-word');
+  let wmRect = null;
+  if (wmEl && wmEl.textContent.trim()) {
+    let wmPx = Math.round(W * 0.34);
+    wmEl.style.fontSize = `${wmPx}px`;
+    let box0 = wmEl.getBoundingClientRect();
+    if (box0.width > 0 && cfg.backdropTargetW > 0) {
+      wmPx = Math.round(wmPx * ((W * cfg.backdropTargetW) / box0.width));
+      wmEl.style.fontSize = `${wmPx}px`;
+      box0 = wmEl.getBoundingClientRect();
+    }
+    const maxWmH = H * cfg.backdropMaxH;
+    if (box0.height > maxWmH && maxWmH > 0) {
+      wmPx = Math.round(wmPx * (maxWmH / box0.height));
+      wmEl.style.fontSize = `${wmPx}px`;
+      box0 = wmEl.getBoundingClientRect();
+    }
+    let wmTop = Math.round(H * cfg.backdropY);
+    if (cfg.backdropAnchor === 'device-top' && leadDeviceTop !== null) {
+      wmTop = Math.round(leadDeviceTop - box0.height * (1 - cfg.backdropOverlap));
+      const floorTop = Math.round(copyBottom - box0.height * 0.04);
+      if (wmTop < floorTop) wmTop = floorTop;
+    }
+    wmEl.style.top = `${wmTop}px`;
+    wmEl.style.left = `${Math.round(W * cfg.backdropX)}px`;
+    wmRect = boundsOf(wmEl);
+  }
+
+  // Place decorative stickers (behind or front)
+  for (const decal of (cfg.stickers || [])) {
+    const node = document.createElement('div');
+    node.className = 'decal-node' + (decal.shadow !== false && decal.badge !== 'circle' ? ' decal-shadow' : '');
+    const dW = Math.round(W * (decal.w || 0.18));
+    let dH = dW;
+
+    if (decal.badge === 'circle') {
+      node.classList.add('decal-round-badge');
+      node.style.width = `${dW}px`;
+      node.style.height = `${dW}px`;
+      node.style.background = decal.badge_bg || (IS_DARK ? '#1f222a' : '#ffffff');
+      const bw = Math.max(2, Math.round((decal.border_px ?? 6) * K));
+      node.style.border = `${bw}px solid ${decal.border_color || (IS_DARK ? 'rgba(255,255,255,0.22)' : '#ffffff')}`;
+    } else {
+      node.style.width = `${dW}px`;
+    }
+
+    if (decal.src) {
+      const im = await decodeImg(decal.src);
+      if (decal.badge === 'circle') {
+        const inner = Math.round(dW * (decal.inner_scale || 0.78));
+        im.style.width = `${inner}px`;
+        im.style.height = `${inner}px`;
+        im.style.objectFit = 'contain';
+        if (decal.round_img) im.style.borderRadius = '9999px';
+      } else {
+        dH = Math.round(dW * (im.naturalHeight / im.naturalWidth));
+      }
+      node.appendChild(im);
+    } else if (decal.emoji) {
+      const glyph = document.createElement('span');
+      glyph.textContent = decal.emoji;
+      glyph.style.fontSize = `${Math.round(dW * (decal.badge === 'circle' ? 0.56 : 0.82))}px`;
+      glyph.style.lineHeight = '1';
+      node.appendChild(glyph);
+    } else if (decal.svg) {
+      node.innerHTML = decal.svg;
+    }
+
+    node.style.zIndex = String(decal.z ?? (decal.layer === 'behind' ? 5 : 18));
+    (decal.layer === 'behind' ? backDecals : overlayLayer).appendChild(node);
+
+    const renderedH = decal.badge === 'circle' ? dW : (node.getBoundingClientRect().height || dH);
+    node.style.left = `${Math.round(W * decal.x - dW / 2)}px`;
+    node.style.top = `${Math.round(H * decal.y - renderedH / 2)}px`;
+    if (decal.tilt) node.style.transform = `rotate(${decal.tilt}deg)`;
+    if (decal.opacity != null) node.style.opacity = String(decal.opacity);
+  }
+
+  // Place pixel-exact, aspect-true, surface-adaptive UI crop pop-outs
+  const popoutStats = [];
+  const defaultSrc = placedDevices[0]?.src || (bleedImg ? bleedImg.src : '');
+
+  for (const pop of (cfg.popouts || [])) {
+    if (!Array.isArray(pop.crop) || pop.crop.length !== 4) continue;
+    const [cx0, cy0, cw, ch] = pop.crop.map(Number);
+    const im = await decodeImg(pop.src || defaultSrc);
+    const natW = im.naturalWidth, natH = im.naturalHeight;
+
+    const variant = (pop.style && pop.style !== 'auto') ? pop.style : (IS_DARK ? 'glass' : 'editorial');
+    const loupe = variant === 'loupe';
+
+    const outerW = Math.round(W * (pop.w || 0.78));
+    const defaultB = variant === 'minimal' ? 0 : (variant === 'glass' ? 2 : (loupe ? 6 : 4));
+    const bPx = Math.round((pop.border_px ?? defaultB) * K);
+
+    const cropRatio = loupe ? 1 : ((cw * natW) / (ch * natH));
+    const inW = Math.max(1, outerW - 2 * bPx);
+    const inH = loupe ? inW : Math.max(1, Math.round(inW / cropRatio));
+    const outerH = inH + 2 * bPx;
+
+    const card = document.createElement('div');
+    card.className = `callout-crop crop-${variant}`;
+    card.style.width = `${outerW}px`;
+    card.style.height = `${outerH}px`;
+    card.style.left = `${Math.round(W * (pop.x ?? 0.5) - outerW / 2)}px`;
+    card.style.top = `${Math.round(H * (pop.y ?? 0.65) - outerH / 2)}px`;
+    card.style.zIndex = String(pop.z ?? 20);
+    card.style.borderRadius = `${Math.round((pop.radius ?? 26) * K)}px`;
+    card.style.background = pop.bg || (variant === 'glass' ? '#0d0f14' : '#ffffff');
+
+    if (bPx > 0) {
+      const bColor = pop.border_color || (variant === 'glass' ? 'rgba(255,255,255,0.24)' : (loupe ? 'var(--brand-1)' : 'rgba(255,255,255,0.96)'));
+      card.style.border = `${bPx}px solid ${bColor}`;
+    }
+    if (pop.shadow) card.style.boxShadow = pop.shadow;
+    if (pop.tilt) card.style.transform = `rotate(${pop.tilt}deg)`;
+
+    let imgW, imgH, offX, offY;
+    if (loupe) {
+      const mag = inW / (cw * natW);
+      imgW = natW * mag;
+      imgH = natH * mag;
+      offX = inW / 2 - (cx0 + cw / 2) * imgW;
+      offY = inH / 2 - (cy0 + ch / 2) * imgH;
+    } else {
+      imgW = inW / cw;
+      imgH = inH / ch;
+      offX = -cx0 * imgW;
+      offY = -cy0 * imgH;
+    }
+    im.style.width = `${imgW.toFixed(2)}px`;
+    im.style.height = `${imgH.toFixed(2)}px`;
+    im.style.left = `${offX.toFixed(2)}px`;
+    im.style.top = `${offY.toFixed(2)}px`;
+
+    card.appendChild(im);
+    overlayLayer.appendChild(card);
+
+    const r = boundsOf(card);
+    popoutStats.push({
+      crop: [cx0, cy0, cw, ch],
+      scale: +(inW / (cw * natW)).toFixed(3),
+      box: [r.left, r.top, r.right, r.bottom],
+    });
+  }
+
+  // Render Social Proof & Trust Badges
+  const badgeRects = [];
+  const makeLaurel = (mirror, ink) =>
+    `<svg width="${Math.round(48 * K)}" height="${Math.round(80 * K)}" viewBox="0 0 38 64" fill="none" style="${mirror ? 'transform:scaleX(-1)' : ''}">` +
+    `<path d="M26 58C13 48 10 26 20 7" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/>` +
+    `<ellipse cx="14" cy="48" rx="7" ry="3.4" transform="rotate(-38 14 48)" fill="${ink}"/>` +
+    `<ellipse cx="10" cy="36" rx="7.2" ry="3.4" transform="rotate(-18 10 36)" fill="${ink}"/>` +
+    `<ellipse cx="11" cy="23" rx="7" ry="3.3" transform="rotate(6 11 23)" fill="${ink}"/>` +
+    `<ellipse cx="17" cy="12" rx="6.2" ry="3.0" transform="rotate(32 17 12)" fill="${ink}"/>` +
+    `<ellipse cx="22" cy="44" rx="6.2" ry="3.0" transform="rotate(26 22 44)" fill="${ink}"/>` +
+    `<ellipse cx="20" cy="31" rx="6.4" ry="3.0" transform="rotate(36 20 31)" fill="${ink}"/>` +
+    `<ellipse cx="23" cy="19" rx="5.8" ry="2.8" transform="rotate(48 23 19)" fill="${ink}"/></svg>`;
+  const makeStar = () =>
+    `<svg width="${Math.round(28 * K)}" height="${Math.round(28 * K)}" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87 1.18 6.86L12 17.77 5.82 21 7 14.14 2 9.27l7.08-1.01L12 2z"/></svg>`;
+
+  for (const b of (cfg.badges || [])) {
+    const el = document.createElement('div');
+    el.className = 'proof-badge';
+    el.style.zIndex = String(b.z ?? 24);
+    const fill = b.bg || (IS_DARK ? 'rgba(28, 30, 38, 0.88)' : 'rgba(255, 255, 255, 0.94)');
+    const ink = b.color || (IS_DARK ? '#F5F6FA' : '#161412');
+    const stroke = b.border || (IS_DARK ? 'rgba(255, 255, 255, 0.16)' : 'rgba(0, 0, 0, 0.08)');
+    const scale = b.scale ?? 1;
+
+    if (b.type === 'laurel') {
+      const col = b.color || 'var(--ink)';
+      el.classList.add('proof-laurel');
+      el.style.color = col;
+      el.innerHTML =
+        makeLaurel(false, col) +
+        `<div class="laurel-col"><span class="laurel-head">${b.title || ''}</span>${b.subtitle ? `<span class="laurel-sub">${b.subtitle}</span>` : ''}</div>` +
+        makeLaurel(true, col);
+    } else if (b.type === 'rating') {
+      el.classList.add('proof-rating');
+      el.style.background = fill;
+      el.style.color = ink;
+      el.style.border = `${Math.max(1, Math.round(1.5 * K))}px solid ${stroke}`;
+      const count = Math.max(1, Math.min(5, Number(b.stars ?? 5)));
+      el.innerHTML = `<span class="rating-stars">${makeStar().repeat(count)}</span><span class="rating-val">${b.score || '4.9'}</span>${b.count ? `<span class="rating-sub">${b.count}</span>` : ''}`;
+    } else if (b.type === 'stat') {
+      el.classList.add('proof-stat');
+      el.style.background = fill;
+      el.style.color = ink;
+      el.style.border = `${Math.max(1, Math.round(1.5 * K))}px solid ${stroke}`;
+      el.innerHTML = `<span class="stat-num">${b.value || ''}</span>${b.label ? `<span class="stat-cap">${b.label}</span>` : ''}`;
+    } else {
+      el.classList.add('proof-pill');
+      el.style.background = fill;
+      el.style.color = ink;
+      el.style.border = `${Math.max(1, Math.round(1.5 * K))}px solid ${stroke}`;
+      el.innerHTML = `${b.icon ? `<span>${b.icon}</span>` : ''}<span>${b.text || ''}</span>`;
+    }
+
+    overlayLayer.appendChild(el);
+    const measured = el.getBoundingClientRect();
+    el.style.left = `${Math.round(W * (b.x ?? 0.5) - measured.width / 2)}px`;
+    el.style.top = `${Math.round(H * (b.y ?? 0.14) - measured.height / 2)}px`;
+    const tf = [];
+    if (scale !== 1) tf.push(`scale(${scale})`);
+    if (b.tilt) tf.push(`rotate(${b.tilt}deg)`);
+    if (tf.length) el.style.transform = tf.join(' ');
+    const br = boundsOf(el);
+    badgeRects.push([br.left, br.top, br.right, br.bottom]);
+  }
+
+  // Render Curved Vector Annotations
+  const vecLayer = byId('vector-callouts');
+  if (Array.isArray(cfg.annotations) && cfg.annotations.length > 0) {
+    let markup = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" fill="none" xmlns="http://www.w3.org/2000/svg">`;
+    cfg.annotations.forEach((ann, idx) => {
+      if (!Array.isArray(ann.from) || !Array.isArray(ann.to)) return;
+      const x1 = ann.from[0] * W, y1 = ann.from[1] * H;
+      const x2 = ann.to[0] * W, y2 = ann.to[1] * H;
+      const bend = ann.curve ?? 0.22;
+      const cx = (x1 + x2) / 2 - (y2 - y1) * bend;
+      const cy = (y1 + y2) / 2 + (x2 - x1) * bend;
+      const strokeColor = ann.color || 'var(--brand-1)';
+      const strokeW = Math.max(2, (ann.width ?? 5) * K);
+      const markerId = `vec-tip-${idx}`;
+      const dashAttr = ann.dashed ? `stroke-dasharray="${Math.round(12 * K)} ${Math.round(10 * K)}"` : '';
+      markup += `<defs><marker id="${markerId}" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto"><path d="M1,1.5 L8,5 L1,8.5" fill="none" stroke="${strokeColor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>`;
+      markup += `<path d="M ${x1.toFixed(1)} ${y1.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="${strokeColor}" stroke-width="${strokeW.toFixed(1)}" stroke-linecap="round" ${dashAttr} marker-end="url(#${markerId})"/>`;
+    });
+    vecLayer.innerHTML = markup + '</svg>';
+  }
+
+  const lead = placedDevices[0] || null;
+  const fallbackView = LAYOUT === 'full-bleed' ? { left: 0, top: 0, right: W, bottom: H } : { left: 0, top: 0, right: 0, bottom: 0 };
+  const sBox = lead ? lead.viewRect : fallbackView;
+  const dBox = lead ? lead.chassisRect : null;
+  const bleedScale = LAYOUT === 'full-bleed' && bleedImg && bleedImg.naturalWidth
+    ? +(Math.max(W / bleedImg.naturalWidth, H / bleedImg.naturalHeight)).toFixed(3)
+    : 0;
+
+  window.STAGE_LAYOUT = {
+    canvas: { w: W, h: H },
+    device: dBox || { left: 0, top: 0, right: W, bottom: H },
+    screen: sBox,
+    headerBottom: copyBottom,
+    devices: placedDevices.map(d => ({ device: d.chassisRect, screen: d.viewRect })),
+  };
+  document.dispatchEvent(new CustomEvent('stage:layout', { detail: window.STAGE_LAYOUT }));
+
+  const stageMeta = {
+    layout: LAYOUT,
+    screen_box: [sBox.left, sBox.top, sBox.right, sBox.bottom],
+    device_box: dBox ? [dBox.left, dBox.top, dBox.right, dBox.bottom] : null,
+    header_box: [copyRect.left, copyRect.top, copyRect.right, copyRect.bottom],
+    backdrop_box: wmRect ? [wmRect.left, wmRect.top, wmRect.right, wmRect.bottom] : null,
+    screenshot_scale: lead ? lead.scale : bleedScale,
+    bleed_pct: lead ? lead.bleedPct : 0,
+    headline_px: Math.round(titlePx),
+    headline_target_px: Math.round(initialTitlePx),
+    headline_shrink_ratio: initialTitlePx > 0 ? +(titlePx / initialTitlePx).toFixed(3) : 1,
+    device_tilt: lead ? lead.tilt : 0,
+    device_x: lead ? lead.x : 0.5,
+    is_tablet: lead ? lead.isTablet : false,
+    is_landscape_shot: lead ? lead.isLandscapeShot : (W > H),
+    popout_metrics: popoutStats,
+    badge_boxes: badgeRects,
+    fonts_loaded: [...loadedFonts],
+    fonts_missing: missingFonts,
+  };
+  document.documentElement.dataset.stageMeta = JSON.stringify(stageMeta);
+
+  // Ensure two animation frames have painted webfonts & squircles before capture
+  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+  return stageMeta;
+})();
+</script>
+</body>
+</html>

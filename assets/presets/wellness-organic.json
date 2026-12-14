@@ -1,0 +1,80 @@
+{
+  "size": "1179x2556",
+  "out_dir": "output/ios-en",
+  "strip_out": "scenes/qa-strip-wellness.png",
+  "theme": {
+    "lang": "en",
+    "surface_style": "mesh",
+    "grain_opacity": 0.028,
+    "header_align": "left",
+    "header_top": 5.4,
+    "header_pad_x": 0.08,
+    "eyebrow_style": "kicker",
+    "headline_font": "\"Fredoka\", \"Nunito\", -apple-system, sans-serif",
+    "headline_weight": 600,
+    "headline_scale": 0.082,
+    "headline_line_height": 1.10,
+    "headline_tracking": "-0.015em",
+    "headline_wrap": "balance",
+    "em_font": "\"Fraunces\", Georgia, serif",
+    "em_style": "italic",
+    "em_weight": 600,
+    "em_scale": 1.14,
+    "hero_weight": 700,
+    "font_links": [
+      "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,600&family=Fredoka:wght@500;600;700&display=swap"
+    ],
+    "platform": "ios",
+    "frame": "desert-titanium",
+    "cutout": true,
+    "device_max_w": 0.77
+  },
+  "images": [
+    {
+      "screenshot": "raw/en/01-morning.png",
+      "out": "01-calm.png",
+      "bg": "#F4EFE6",
+      "bg2": "#EDE4D3",
+      "mesh_colors": ["#F7C89C", "#D6E5D4", "#F4EFE6"],
+      "text": "#233228",
+      "em_color": "#2A6B4A",
+      "eyebrow": "DAILY RHYTHM",
+      "eyebrow_color": "#2A6B4A",
+      "headline": "Build habits\nthat *actually stick*",
+      "device_top": 0.29
+    },
+    {
+      "screenshot": "raw/en/02-breathing.png",
+      "out": "02-breathe.png",
+      "bg": "#E7F0EA",
+      "bg2": "#DAE8DF",
+      "mesh_colors": ["#B9DFC9", "#F2DEC2", "#E7F0EA"],
+      "text": "#1C3026",
+      "em_color": "#1E6648",
+      "eyebrow": "3-MINUTE RESET",
+      "eyebrow_color": "#1E6648",
+      "headline": "Breathe easier\n*in 3 minutes*",
+      "device_top": 0.30,
+      "device_dim": 0.10,
+      "popouts": [
+        { "crop": [0.06, 0.56, 0.88, 0.16], "x": 0.50, "y": 0.74, "w": 0.84, "style": "editorial", "tilt": -1.5 }
+      ]
+    },
+    {
+      "screenshot": "raw/en/03-sleep.png",
+      "out": "03-sleep.png",
+      "bg": "#1B2336",
+      "bg2": "#111726",
+      "mesh_colors": ["#3D4E81", "#2A6B6E", "#111726"],
+      "text": "#F5F2EB",
+      "em_color": "#F3C677",
+      "eyebrow": "EVENING WIND-DOWN",
+      "eyebrow_color": "#F3C677",
+      "rim_color": "#7BA4D9",
+      "rim_opacity": 0.42,
+      "frame": "midnight",
+      "headline": "Drift off *calmly*\nevery night",
+      "device_top": 0.30
+    }
+  ]
+}

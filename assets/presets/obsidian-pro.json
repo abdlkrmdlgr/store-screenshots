@@ -1,0 +1,90 @@
+{
+  "size": "1179x2556",
+  "out_dir": "output/ios-en",
+  "strip_out": "scenes/qa-strip-obsidian.png",
+  "theme": {
+    "lang": "en",
+    "surface_style": "obsidian",
+    "bg": "#0C0E13",
+    "bg2": "#050608",
+    "accent": "#3B82F6",
+    "accent2": "#60A5FA",
+    "text": "#F4F6FA",
+    "rim_color": "#3B82F6",
+    "rim_opacity": 0.44,
+    "grain_opacity": 0.025,
+    "header_align": "left",
+    "header_top": 5.2,
+    "header_pad_x": 0.08,
+    "eyebrow_style": "kicker",
+    "eyebrow_color": "#60A5FA",
+    "headline_font": "\"Inter\", -apple-system, BlinkMacSystemFont, sans-serif",
+    "headline_weight": 700,
+    "headline_scale": 0.080,
+    "headline_line_height": 1.08,
+    "headline_tracking": "-0.032em",
+    "headline_wrap": "balance",
+    "muted_opacity": 0.54,
+    "muted_weight": 600,
+    "hero_weight": 800,
+    "hero_scale": 0.23,
+    "hero_color": "#60A5FA",
+    "font_links": [
+      "https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap"
+    ],
+    "platform": "ios",
+    "frame": "titanium",
+    "cutout": true,
+    "device_max_w": 0.78
+  },
+  "images": [
+    {
+      "screenshot": "raw/en/01-overview.png",
+      "out": "01-hero.png",
+      "eyebrow": "REAL-TIME PORTFOLIO",
+      "headline": "Every dollar,\n~accounted for.~",
+      "device_top": 0.30,
+      "device_rotate_y": -10,
+      "device_tilt": -2.5,
+      "badges": [
+        { "type": "rating", "score": "4.9", "count": "App Store", "x": 0.29, "y": 0.235, "scale": 0.90 }
+      ]
+    },
+    {
+      "screenshot": "raw/en/02-budgets.png",
+      "out": "02-budgets.png",
+      "eyebrow": "SMART ALERTS",
+      "headline": "Spot leaks\n~before they add up.~",
+      "device_top": 0.31,
+      "device_dim": 0.24,
+      "popouts": [
+        { "crop": [0.05, 0.36, 0.90, 0.16], "x": 0.50, "y": 0.62, "w": 0.86, "style": "glass", "tilt": -1.5 }
+      ]
+    },
+    {
+      "screenshot": "raw/en/03-speed.png",
+      "out": "03-sync.png",
+      "accent": "#10B981",
+      "rim_color": "#10B981",
+      "eyebrow_color": "#34D399",
+      "hero_color": "#34D399",
+      "eyebrow": "BANK-GRADE PRIVACY",
+      "headline": "Syncs across\n**12,000+**",
+      "sub": "On-device encryption. Zero data selling.",
+      "device_top": 0.45,
+      "device_tilt": 0
+    },
+    {
+      "screenshot": "raw/en/04-forecast.png",
+      "out": "04-forecast.png",
+      "eyebrow": "CASH FLOW",
+      "headline": "See 90 days\n~ahead cleanly.~",
+      "device_top": 0.31,
+      "device_rotate_y": 8,
+      "device_tilt": 2.0,
+      "badges": [
+        { "type": "pill", "icon": "🔒", "text": "100% On-Device Private", "x": 0.50, "y": 0.90 }
+      ]
+    }
+  ]
+}

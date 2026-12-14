@@ -1,0 +1,145 @@
+{
+  "size": "1179x2556",
+  "out_dir": "output/ios-en",
+  "strip_out": "scenes/qa-strip-en.png",
+  "theme": {
+    "lang": "en",
+    "surface_style": "editorial",
+    "flat_surface": true,
+    "grain_opacity": 0.03,
+    "header_align": "left",
+    "header_top": 5.0,
+    "header_pad_x": 0.078,
+    "headline_font": "\"Plus Jakarta Sans\", -apple-system, BlinkMacSystemFont, sans-serif",
+    "headline_weight": 800,
+    "headline_scale": 0.084,
+    "headline_line_height": 1.08,
+    "headline_tracking": "-0.026em",
+    "headline_wrap": "balance",
+    "em_font": "\"Instrument Serif\", Georgia, serif",
+    "em_weight": 400,
+    "em_style": "italic",
+    "em_scale": 1.26,
+    "hero_weight": 800,
+    "hero_scale": 0.25,
+    "font_links": [
+      "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    ],
+    "platform": "ios",
+    "frame": "black",
+    "cutout": true,
+    "device_max_w": 0.80
+  },
+  "images": [
+    {
+      "screenshot": "raw/en/01-home.png",
+      "out": "01-hero.png",
+      "bg": "#EE5A1A",
+      "text": "#1C1410",
+      "em_color": "#1C1410",
+      "headline": "Your face\n*in every chat*",
+      "device_tilt": -6.0,
+      "device_x": 0.54,
+      "device_top": 0.30,
+      "badges": [
+        { "type": "rating", "score": "4.9", "count": "18K+ Ratings", "x": 0.33, "y": 0.235, "bg": "rgba(255,250,245,0.94)", "color": "#1C1410", "scale": 0.92 }
+      ]
+    },
+    {
+      "screenshot": "raw/en/02-builder.png",
+      "out": "02-style.png",
+      "bg": "#F6F0E6",
+      "text": "#1C1410",
+      "em_color": "#C43E06",
+      "headline_scale": 0.068,
+      "em_scale": 1.68,
+      "headline": "Pick your\n*style*",
+      "cutout": false,
+      "device_tilt": 0,
+      "device_x": 1.0,
+      "device_top": 0.29,
+      "device_dim": 0.14,
+      "popouts": [
+        { "crop": [0.06, 0.44, 0.88, 0.14], "x": 0.48, "y": 0.66, "w": 0.82, "tilt": -2.5, "style": "editorial" }
+      ]
+    },
+    {
+      "screenshot": "raw/en/02-builder.png",
+      "out": "03-mood.png",
+      "bg": "#F6F0E6",
+      "text": "#1C1410",
+      "em_color": "#C43E06",
+      "headline_scale": 0.068,
+      "em_scale": 1.68,
+      "headline": "Set the\n*mood*",
+      "cutout": false,
+      "device_tilt": 0,
+      "device_x": 0.0,
+      "device_top": 0.29,
+      "device_dim": 0.14,
+      "popouts": [
+        { "crop": [0.06, 0.62, 0.88, 0.15], "x": 0.52, "y": 0.78, "w": 0.82, "tilt": 2.0, "style": "editorial" }
+      ]
+    },
+    {
+      "screenshot": "raw/en/03-progress.png",
+      "out": "04-speed.png",
+      "surface_style": "obsidian",
+      "flat_surface": false,
+      "bg": "#141210",
+      "bg2": "#090807",
+      "accent": "#EE5A1A",
+      "rim_color": "#EE5A1A",
+      "rim_opacity": 0.48,
+      "text": "#F8F4EE",
+      "hero_color": "#FF6B2C",
+      "frame": "titanium",
+      "headline_scale": 0.060,
+      "headline": "12 stickers in\n**30s**",
+      "device_tilt": -5.0,
+      "device_x": 0.53,
+      "device_top": 0.44,
+      "device_dim": 0.22,
+      "popouts": [
+        { "crop": [0.06, 0.18, 0.88, 0.09], "x": 0.48, "y": 0.56, "w": 0.84, "tilt": -3.5, "style": "glass" }
+      ]
+    },
+    {
+      "screenshot": "raw/en/04-share.png",
+      "out": "05-export.png",
+      "bg": "#F6F0E6",
+      "text": "#1C1410",
+      "em_color": "#C43E06",
+      "headline_scale": 0.070,
+      "em_scale": 1.24,
+      "headline": "Straight to\n*Telegram* & *WhatsApp*",
+      "device_tilt": -5.0,
+      "device_x": 0.54,
+      "device_top": 0.34,
+      "device_dim": 0.14,
+      "popouts": [
+        { "crop": [0.05, 0.68, 0.90, 0.18], "x": 0.47, "y": 0.81, "w": 0.84, "tilt": -2.0, "style": "editorial" }
+      ]
+    },
+    {
+      "screenshot": "raw/en/05-offer.png",
+      "out": "06-instant.png",
+      "bg": "#EE5A1A",
+      "text": "#1C1410",
+      "headline_scale": 0.066,
+      "headline": "Ready in\none tap",
+      "backdrop_word": "instant",
+      "backdrop_color": "#FFF9F4",
+      "backdrop_anchor": "device-top",
+      "backdrop_overlap": 0.24,
+      "backdrop_max_h": 0.23,
+      "backdrop_target_w": 0.98,
+      "device_tilt": 0,
+      "device_x": 0.5,
+      "device_top": 0.43,
+      "popouts": [
+        { "crop": [0.06, 0.78, 0.88, 0.10], "x": 0.5, "y": 0.88, "w": 0.86, "tilt": -1.5, "style": "editorial" }
+      ]
+    }
+  ]
+}
